@@ -1,0 +1,11 @@
+ServiceName,Total_Billed_Cost,Record_Count
+Amazon Elastic Compute Cloud,88.2806336296,5252
+Azure SQL Database,20.170876129,7
+Virtual Machines,16.16016195516,26
+Amazon Relational Database Service,10.6000800044,173
+Virtual Machine Scale Sets,8.95175681076,17
+COMPUTE,3.6590375,35
+Amazon Virtual Private Cloud,2.5116232481000003,571
+Amazon Simple Storage Service,1.8882044037,277
+Azure DB for MySQL,1.84416,1
+Elastic Load Balancing,1.8306545386,989

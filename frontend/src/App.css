@@ -1,0 +1,172 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #172554;
+  color: white;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand h2 {
+  font-size: 25px;
+}
+
+.brand p {
+  color: #bfdbfe;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 45px;
+}
+
+.navigation a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 8px;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  background: #2563eb;
+  color: white;
+}
+
+.backend-status {
+  margin-top: auto;
+  padding-top: 30px;
+  font-size: 12px;
+  color: #bfdbfe;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #22c55e;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.topbar h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.topbar p {
+  color: #64748b;
+}
+
+.user-label {
+  background: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.summary-card h2 {
+  font-size: 27px;
+  margin: 18px 0;
+}
+
+.summary-card span {
+  color: #16a34a;
+  font-size: 13px;
+}
+
+.welcome-panel {
+  margin-top: 30px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.welcome-panel h2 {
+  margin-bottom: 12px;
+}
+
+.welcome-panel p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}

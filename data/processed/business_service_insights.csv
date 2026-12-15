@@ -1,0 +1,11 @@
+ServiceName,TotalCost
+Amazon Elastic Compute Cloud,88.28
+Azure SQL Database,20.17
+Virtual Machines,16.16
+Amazon Relational Database Service,10.6
+Virtual Machine Scale Sets,8.95
+COMPUTE,3.66
+Amazon Virtual Private Cloud,2.51
+Amazon Simple Storage Service,1.89
+Azure DB for MySQL,1.84
+Elastic Load Balancing,1.83

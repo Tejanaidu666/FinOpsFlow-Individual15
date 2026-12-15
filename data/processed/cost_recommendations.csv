@@ -1,0 +1,6 @@
+Area,Finding,Recommendation,Priority
+Compute,Total billed cost is $109.10,Review compute usage and instance sizing,High
+Amazon EC2,Total billed cost is $88.28,Investigate underutilized EC2 instances,High
+Databases,Total billed cost is $33.09,Review database capacity and usage,Medium
+AWS,Provider cost share is 74.07%,Monitor provider-level spending,High
+Atlas Orion,Subaccount billed cost is $69.05,Investigate service-level spending,High
