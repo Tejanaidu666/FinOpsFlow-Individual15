@@ -1,4 +1,3 @@
-
 from flask import Flask, jsonify
 from flask_cors import CORS
 import sqlite3
@@ -62,6 +61,8 @@ def summary():
         "total_records": total["total_records"],
         "providers": [dict(row) for row in providers]
     })
+
+
 @app.route("/api/providers")
 def provider_costs():
     connection = get_db_connection()
@@ -80,27 +81,10 @@ def provider_costs():
     return jsonify({
         "providers": [dict(row) for row in providers]
     })
-print(app.url_map)
+
 
 if __name__ == "__main__":
     print("Database path:", DATABASE)
     print("Database exists:", DATABASE.exists())
+    print(app.url_map)
     app.run(debug=True, port=5000)
-@app.route("/api/providers")
-def provider_costs():
-    connection = get_db_connection()
-
-    providers = connection.execute("""
-        SELECT
-            ProviderName,
-            ROUND(SUM(BilledCost), 2) AS total_cost
-        FROM cloud_costs
-        GROUP BY ProviderName
-        ORDER BY total_cost DESC
-    """).fetchall()
-
-    connection.close()
-
-    return jsonify({
-        "providers": [dict(row) for row in providers]
-    })

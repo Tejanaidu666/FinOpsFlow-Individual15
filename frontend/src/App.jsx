@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { getHealth, getSummary, getProviders } from "./services/api";
 import "./App.css";
@@ -123,3 +122,4 @@ function App() {
   );
 }
 
+export default App;
