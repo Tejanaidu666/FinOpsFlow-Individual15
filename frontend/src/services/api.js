@@ -34,3 +34,14 @@ export async function getProviders() {
   const data = await response.json();
   return data.providers;
 }
+// Fetch service-wise cloud costs
+export async function getServices() {
+  const response = await fetch(`${API_BASE_URL}/api/services`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch services");
+  }
+
+  const data = await response.json();
+  return data.services;
+}

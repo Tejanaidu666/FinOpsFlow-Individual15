@@ -1,8 +1,25 @@
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip
+} 
+from "recharts";
 import { useEffect, useState } from "react";
-import { getHealth, getSummary, getProviders } from "./services/api";
+import {
+  getHealth,
+  getSummary,
+  getProviders,
+  getServices
+} from "./services/api";
 import "./App.css";
 
-function App() {
+function App(){
+const [services, setServices] = useState([]);
+const [serviceError, setServiceError] = useState(""); 
   const [providers, setProviders] = useState([]);
   const [providerError, setProviderError] = useState("");
   const [summary, setSummary] = useState(null);
@@ -10,19 +27,22 @@ function App() {
   const [backendMessage, setBackendMessage] = useState("Connecting...");
 
   useEffect(() => {
-    getHealth()
-      .then((data) => setBackendMessage(data.status))
-      .catch(() => setBackendMessage("Connection failed"));
+  getHealth()
+    .then((data) => setBackendMessage(data.status))
+    .catch(() => setBackendMessage("Connection failed"));
 
-    getSummary()
-      .then((data) => setSummary(data))
-      .catch((error) => setSummaryError(error.message));
+  getSummary()
+    .then((data) => setSummary(data))
+    .catch((error) => setSummaryError(error.message));
 
-    getProviders()
-      .then((data) => setProviders(data))
-      .catch((error) => setProviderError(error.message));
-  }, []);
-
+  getProviders()
+    .then((data) => setProviders(data))
+    .catch((error) => setProviderError(error.message));
+getServices()
+  .then((data) => setServices(data))
+  .catch((error) => setServiceError(error.message));
+ 
+}, []);
   const summaryCards = [
     {
       title: "Total Cloud Cost",
@@ -84,7 +104,6 @@ function App() {
 
           <span className="user-label">Admin</span>
         </header>
-
         <section className="summary-grid">
           {summaryCards.map((card) => (
             <div className="summary-card" key={card.title}>
@@ -92,24 +111,80 @@ function App() {
               <h2>{card.value}</h2>
               <span>{card.change}</span>
             </div>
-          ))}
-        </section>
+                      ))}
+               </section>
         <section className="provider-section">
-  <h2>Cloud Provider Cost Analysis</h2>
+          <h2>Cloud Provider Cost Analysis</h2>
 
-  {providerError && <p>{providerError}</p>}
+          {providerError && <p>{providerError}</p>}
 
-  <div className="provider-grid">
-    {providers.map((provider) => (
-      <div className="provider-card" key={provider.ProviderName}>
-        <h3>{provider.ProviderName}</h3>
-        <h2>${Number(provider.total_cost).toFixed(2)}</h2>
-        <p>Total billed cost</p>
-      </div>
-    ))}
-  </div>
-</section>
+          {providers.length > 0 ? (
+            <div className="provider-chart">
+              <ResponsiveContainer width="100%" height={350}>
+                <BarChart
+                  data={providers}
+                  layout="vertical"
+                  margin={{ top: 10, right: 30, left: 30, bottom: 10 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis type="number" />
+                  <YAxis
+                    type="category"
+                    dataKey="ProviderName"
+                    width={100}
+                  />
+                  <Tooltip
+                    formatter={(value) => `$${Number(value).toFixed(2)}`}
+                  />
+                  <Bar
+                    dataKey="total_cost"
+                    fill="#2563eb"
+                    radius={[0, 6, 6, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <p>Loading provider data...</p>
+          )}
+        </section>
 
+        <section className="provider-section">
+          <h2>Top 10 Cloud Services Cost Analysis</h2>
+
+          {serviceError && <p>{serviceError}</p>}
+
+          {services.length > 0 ? (
+            <div className="provider-chart">
+              <ResponsiveContainer width="100%" height={450}>
+                <BarChart
+                  data={services}
+                  layout="vertical"
+                  margin={{ top: 10, right: 30, left: 160, bottom: 10 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis type="number" />
+                  <YAxis
+                    type="category"
+                    dataKey="ServiceName"
+                    width={180}
+                    tick={{ fontSize: 11 }}
+                  />
+                  <Tooltip
+                    formatter={(value) => `$${Number(value).toFixed(2)}`}
+                  />
+                  <Bar
+                    dataKey="total_cost"
+                    fill="#16a34a"
+                    radius={[0, 6, 6, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <p>Loading services data...</p>
+          )}
+        </section>
         <section className="welcome-panel">
           <h2>Welcome to FinOpsFlow!</h2>
           <p>

@@ -84,6 +84,30 @@ def provider_costs():
 
 
 if __name__ == "__main__":
+ @app.route("/api/services")
+ def service_costs():
+    connection = get_db_connection()
+
+    services = connection.execute("""
+        SELECT
+            ServiceName,
+            ROUND(SUM(BilledCost), 2) AS total_cost
+        FROM cloud_costs
+        WHERE ServiceName IS NOT NULL
+          AND ServiceName != ''
+        GROUP BY ServiceName
+        ORDER BY total_cost DESC
+        LIMIT 10
+    """).fetchall()
+
+    connection.close()
+
+    return jsonify({
+        "services": [dict(row) for row in services]
+    })
+
+
+if __name__ == "__main__":
     print("Database path:", DATABASE)
     print("Database exists:", DATABASE.exists())
     print(app.url_map)
