@@ -1,6 +1,8 @@
+
 from flask import Flask, jsonify
 from flask_cors import CORS
 import sqlite3
+import csv
 from pathlib import Path
 
 app = Flask(__name__)
@@ -8,6 +10,9 @@ CORS(app)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE = BASE_DIR / "database" / "finopsflow.db"
+RECOMMENDATIONS_FILE = (
+    BASE_DIR / "data" / "processed" / "cost_recommendations.csv"
+)
 
 
 def get_db_connection():
@@ -83,9 +88,8 @@ def provider_costs():
     })
 
 
-if __name__ == "__main__":
- @app.route("/api/services")
- def service_costs():
+@app.route("/api/services")
+def service_costs():
     connection = get_db_connection()
 
     services = connection.execute("""
@@ -104,6 +108,27 @@ if __name__ == "__main__":
 
     return jsonify({
         "services": [dict(row) for row in services]
+    })
+
+
+@app.route("/api/recommendations")
+def cost_recommendations():
+    if not RECOMMENDATIONS_FILE.exists():
+        return jsonify({
+            "error": "Recommendations file not found"
+        }), 404
+
+    with open(
+        RECOMMENDATIONS_FILE,
+        mode="r",
+        encoding="utf-8-sig",
+        newline=""
+    ) as file:
+        recommendations = list(csv.DictReader(file))
+
+    return jsonify({
+        "total_recommendations": len(recommendations),
+        "recommendations": recommendations
     })
 
 

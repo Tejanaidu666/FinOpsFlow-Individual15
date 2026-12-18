@@ -16,8 +16,10 @@ import {
   getServices
 } from "./services/api";
 import "./App.css";
+import CloudCosts from "./pages/CloudCosts.jsx";
 
-function App(){
+function App() {
+  const [activePage, setActivePage] = useState("dashboard");
 const [services, setServices] = useState([]);
 const [serviceError, setServiceError] = useState(""); 
   const [providers, setProviders] = useState([]);
@@ -81,13 +83,13 @@ getServices()
         </div>
 
         <nav className="navigation">
-          <a className="active" href="#dashboard">Dashboard</a>
-          <a href="#costs">Cloud Costs</a>
-          <a href="#services">Services</a>
-          <a href="#analytics">Analytics</a>
-          <a href="#reports">Reports</a>
-          <a href="#settings">Settings</a>
-        </nav>
+  <a href="#dashboard" onClick={() => setActivePage("dashboard")}>Dashboard</a>
+  <a href="#costs" onClick={() => setActivePage("costs")}>Cloud Costs</a>
+  <a href="#services" onClick={() => setActivePage("services")}>Services</a>
+  <a href="#analytics" onClick={() => setActivePage("analytics")}>Analytics</a>
+  <a href="#reports" onClick={() => setActivePage("reports")}>Reports</a>
+  <a href="#settings" onClick={() => setActivePage("settings")}>Settings</a>
+</nav>
 
         <div className="backend-status">
           <span className="status-dot"></span>
@@ -103,7 +105,8 @@ getServices()
           </div>
 
           <span className="user-label">Admin</span>
-        </header>
+        </header>        {activePage === "dashboard" ? (
+          <>
         <section className="summary-grid">
           {summaryCards.map((card) => (
             <div className="summary-card" key={card.title}>
@@ -192,9 +195,19 @@ getServices()
             and identify opportunities to save money.
           </p>
         </section>
+                  </>
+        ) : activePage === "costs" ? (
+          <CloudCosts />
+        ) : (
+          <section className="welcome-panel">
+            <h2>{activePage.charAt(0).toUpperCase() + activePage.slice(1)}</h2>
+            <p>This module is coming soon.</p>
+          </section>
+        )}
       </main>
     </div>
   );
 }
 
 export default App;
+
