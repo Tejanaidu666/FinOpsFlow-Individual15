@@ -85,6 +85,12 @@ getServices()
         <nav className="navigation">
   <a href="#dashboard" onClick={() => setActivePage("dashboard")}>Dashboard</a>
   <a href="#costs" onClick={() => setActivePage("costs")}>Cloud Costs</a>
+  <a
+  href="#optimization"
+  onClick={() => setActivePage("optimization")}
+>
+  Cost Optimization
+</a>
   <a href="#services" onClick={() => setActivePage("services")}>Services</a>
   <a href="#analytics" onClick={() => setActivePage("analytics")}>Analytics</a>
   <a href="#reports" onClick={() => setActivePage("reports")}>Reports</a>
@@ -197,8 +203,10 @@ getServices()
         </section>
                   </>
         ) : activePage === "costs" ? (
-          <CloudCosts />
-        ) : (
+  <CloudCosts />
+) : activePage === "optimization" ? (
+  <CostOptimization />
+) : (
           <section className="welcome-panel">
             <h2>{activePage.charAt(0).toUpperCase() + activePage.slice(1)}</h2>
             <p>This module is coming soon.</p>
