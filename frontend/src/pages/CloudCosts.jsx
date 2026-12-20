@@ -10,7 +10,7 @@ import {
   Tooltip,
 } from "recharts";
 
-import { getProviders, getServices } from "../services/api";
+import { getProviders, getServices } from "../../src/services/api";
 import "./CloudCosts.css";
 
 function CloudCosts() {

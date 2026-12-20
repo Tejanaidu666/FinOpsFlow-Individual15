@@ -1,0 +1,117 @@
+
+import { useEffect, useState } from "react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+} from "recharts";
+
+import { getProviders, getServices } from "../services/api";
+
+function Analytics() {
+  const [providers, setProviders] = useState([]);
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadAnalytics() {
+      try {
+        const [providerData, serviceData] = await Promise.all([
+          getProviders(),
+          getServices(),
+        ]);
+
+        setProviders(providerData);
+        setServices(serviceData);
+      } catch (err) {
+        setError(err.message || "Unable to load analytics");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadAnalytics();
+  }, []);
+
+  const totalCost = providers.reduce(
+    (sum, item) => sum + Number(item.total_cost || 0),
+    0
+  );
+
+  const highestProvider = [...providers].sort(
+    (a, b) => Number(b.total_cost) - Number(a.total_cost)
+  )[0];
+
+  const highestService = [...services].sort(
+    (a, b) => Number(b.total_cost) - Number(a.total_cost)
+  )[0];
+
+  if (loading) return <p>Loading analytics...</p>;
+  if (error) return <p>{error}</p>;
+
+  return (
+    <div className="analytics-page">
+      <h1>Cloud Cost Analytics</h1>
+      <p>Detailed analysis of cloud spending and services</p>
+
+      <div className="analytics-summary">
+        <div className="analytics-card">
+          <h3>Total Cloud Spending</h3>
+          <h2>${totalCost.toFixed(2)}</h2>
+        </div>
+
+        <div className="analytics-card">
+          <h3>Top Cloud Provider</h3>
+          <h2>{highestProvider?.ProviderName || "N/A"}</h2>
+        </div>
+
+        <div className="analytics-card">
+          <h3>Top Cost Service</h3>
+          <h2>{highestService?.ServiceName || "N/A"}</h2>
+        </div>
+      </div>
+
+      <section className="analytics-chart">
+        <h2>Provider Spending Analysis</h2>
+        <ResponsiveContainer width="100%" height={320}>
+          <BarChart data={providers}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="ProviderName" />
+            <YAxis />
+            <Tooltip
+              formatter={(value) => `$${Number(value).toFixed(2)}`}
+            />
+            <Bar dataKey="total_cost" fill="#2563eb" />
+          </BarChart>
+        </ResponsiveContainer>
+      </section>
+
+      <section className="analytics-chart">
+        <h2>Top 10 Services Spending Analysis</h2>
+        <ResponsiveContainer width="100%" height={400}>
+          <BarChart data={services} layout="vertical">
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis type="number" />
+            <YAxis
+              type="category"
+              dataKey="ServiceName"
+              width={180}
+              tick={{ fontSize: 11 }}
+            />
+            <Tooltip
+              formatter={(value) => `$${Number(value).toFixed(2)}`}
+            />
+            <Bar dataKey="total_cost" fill="#16a34a" />
+          </BarChart>
+        </ResponsiveContainer>
+      </section>
+    </div>
+  );
+}
+
+export default Analytics;

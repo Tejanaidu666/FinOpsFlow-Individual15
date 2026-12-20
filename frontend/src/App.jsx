@@ -17,6 +17,8 @@ import {
 } from "./services/api";
 import "./App.css";
 import CloudCosts from "./pages/CloudCosts.jsx";
+import CostOptimization from "./pages/CostOptimization.jsx";
+import Analytics from "./pages/Analytics.jsx";
 
 function App() {
   const [activePage, setActivePage] = useState("dashboard");
@@ -206,6 +208,8 @@ getServices()
   <CloudCosts />
 ) : activePage === "optimization" ? (
   <CostOptimization />
+) : activePage === "analytics" ? (
+  <Analytics />
 ) : (
           <section className="welcome-panel">
             <h2>{activePage.charAt(0).toUpperCase() + activePage.slice(1)}</h2>
