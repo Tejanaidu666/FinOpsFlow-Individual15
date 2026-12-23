@@ -21,6 +21,7 @@ import CostOptimization from "./pages/CostOptimization.jsx";
 import Analytics from "./pages/Analytics.jsx";
 import Services from "./pages/Services.jsx";
 import Reports from "./pages/Reports.jsx";
+import Settings from "./pages/Settings.jsx";
 
 function App() {
   const [activePage, setActivePage] = useState("dashboard");
@@ -214,6 +215,8 @@ getServices()
   <Analytics />
 ) : activePage === "reports" ? (
   <Reports />
+) : activePage === "settings" ? (
+  <Settings />
 ) : (
           <section className="welcome-panel">
             <h2>{activePage.charAt(0).toUpperCase() + activePage.slice(1)}</h2>
