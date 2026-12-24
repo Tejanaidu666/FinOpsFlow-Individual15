@@ -94,8 +94,8 @@ def service_costs():
 
     services = connection.execute("""
         SELECT
-            ServiceName,
-            ROUND(SUM(BilledCost), 2) AS total_cost
+    ServiceName,
+    SUM(BilledCost) AS total_cost
         FROM cloud_costs
         WHERE ServiceName IS NOT NULL
           AND ServiceName != ''

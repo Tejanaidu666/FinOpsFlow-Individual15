@@ -1,21 +1,25 @@
 
 import { useEffect, useState } from "react";
-import { getServices } from "../services/api";
+import { getServices, getSummary } from "../services/api";
 import "./Services.css";
 
 function Services() {
   const [services, setServices] = useState([]);
+  const [overallCost, setOverallCost] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getServices()
-      .then((data) => setServices(data))
+    Promise.all([getServices(), getSummary()])
+      .then(([serviceData, summaryData]) => {
+        setServices(serviceData);
+        setOverallCost(Number(summaryData.total_billed_cost || 0));
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
-  const totalCost = services.reduce(
+  const topTenCost = services.reduce(
     (total, service) => total + Number(service.total_cost || 0),
     0
   );
@@ -32,8 +36,13 @@ function Services() {
         </div>
 
         <div className="service-card">
-          <span>Combined billed cost</span>
-          <h2>${totalCost.toFixed(2)}</h2>
+          <span>Top 10 Services Net Cost</span>
+          <h2>${topTenCost.toFixed(2)}</h2>
+        </div>
+
+        <div className="service-card">
+          <span>Overall Billed Cost</span>
+          <h2>${overallCost.toFixed(2)}</h2>
         </div>
       </div>
 

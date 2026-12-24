@@ -213,6 +213,8 @@ getServices()
   <CostOptimization />
 ) : activePage === "analytics" ? (
   <Analytics />
+) : activePage === "services" ? (
+  <Services />
 ) : activePage === "reports" ? (
   <Reports />
 ) : activePage === "settings" ? (
