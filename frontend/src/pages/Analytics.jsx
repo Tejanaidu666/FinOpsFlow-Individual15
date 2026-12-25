@@ -1,4 +1,4 @@
-
+import "./Analytics.css";
 import { useEffect, useState } from "react";
 import {
   ResponsiveContainer,
@@ -38,10 +38,19 @@ function Analytics() {
     loadAnalytics();
   }, []);
 
-  const totalCost = providers.reduce(
-    (sum, item) => sum + Number(item.total_cost || 0),
-    0
-  );
+ const totalCost = providers.reduce(
+  (sum, item) => sum + Number(item.total_cost || 0),
+  0
+);
+
+const providerContributions = providers.map((provider) => ({
+  ...provider,
+  percentage:
+    totalCost > 0
+      ? (Number(provider.total_cost || 0) / totalCost) * 100
+      : 0,
+}));
+
 
   const highestProvider = [...providers].sort(
     (a, b) => Number(b.total_cost) - Number(a.total_cost)
@@ -91,6 +100,33 @@ function Analytics() {
         </ResponsiveContainer>
       </section>
 
+<section className="analytics-chart">
+  <h2>Cloud Provider Cost Contribution</h2>
+
+  <div className="provider-contribution-list">
+    {providerContributions.map((provider) => (
+      <div
+        className="provider-contribution-item"
+        key={provider.ProviderName}
+      >
+        <div className="provider-contribution-heading">
+          <strong>{provider.ProviderName}</strong>
+          <span>
+            ${Number(provider.total_cost).toFixed(2)}
+            {" "}({provider.percentage.toFixed(2)}%)
+          </span>
+        </div>
+
+        <div className="provider-contribution-track">
+          <div
+            className="provider-contribution-fill"
+            style={{ width: `${Math.max(0, Math.min(100, provider.percentage))}%` }}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
       <section className="analytics-chart">
         <h2>Top 10 Services Spending Analysis</h2>
         <ResponsiveContainer width="100%" height={400}>
