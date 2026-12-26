@@ -1,4 +1,43 @@
+/* Top 5 Service Ranking Table */
 
+.service-ranking-table {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.service-ranking-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.service-ranking-table th,
+.service-ranking-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.service-ranking-table th {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.service-ranking-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.service-ranking-table td:first-child {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.service-ranking-table td:nth-child(3) {
+  color: #15803d;
+  font-weight: 600;
+}
 .analytics-page {
   display: flex;
   flex-direction: column;

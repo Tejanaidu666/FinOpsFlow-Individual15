@@ -59,7 +59,14 @@ const providerContributions = providers.map((provider) => ({
   const highestService = [...services].sort(
     (a, b) => Number(b.total_cost) - Number(a.total_cost)
   )[0];
+const topFiveServices = [...services]
+  .sort((a, b) => Number(b.total_cost) - Number(a.total_cost))
+  .slice(0, 5);
 
+const topTenServicesCost = services.reduce(
+  (sum, service) => sum + Number(service.total_cost || 0),
+  0
+);
   if (loading) return <p>Loading analytics...</p>;
   if (error) return <p>{error}</p>;
 
@@ -125,6 +132,41 @@ const providerContributions = providers.map((provider) => ({
         </div>
       </div>
     ))}
+  </div>
+</section>
+<section className="analytics-chart">
+  <h2>Top 5 Cloud Services Ranking</h2>
+
+  <div className="service-ranking-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Service Name</th>
+          <th>Total Cost</th>
+          <th>Contribution</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {topFiveServices.map((service, index) => {
+          const cost = Number(service.total_cost || 0);
+          const percentage =
+            topTenServicesCost > 0
+              ? (cost / topTenServicesCost) * 100
+              : 0;
+
+          return (
+            <tr key={service.ServiceName}>
+              <td>#{index + 1}</td>
+              <td>{service.ServiceName}</td>
+              <td>${cost.toFixed(2)}</td>
+              <td>{percentage.toFixed(2)}%</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   </div>
 </section>
       <section className="analytics-chart">
